@@ -1,0 +1,57 @@
+export const NOTICES: Record<string, string> = {
+  registered: "Your household account is ready. Mark a day when you sit down.",
+  "contact-sent": "The desk has your message. Empty Plate does not send email.",
+  "day-saved": "The day was saved.",
+  "gap-queued": "GROUP_GAP is queued for this day.",
+  deleted: "The record was removed.",
+  "user-saved": "The account was saved.",
+  "role-saved": "The role was saved.",
+  "settings-saved": "Settings were saved.",
+  "post-saved": "The journal essay was saved.",
+  "content-saved": "The site content was saved.",
+  "media-saved": "The media register was saved.",
+  "notifications-read": "The notice was marked read.",
+  "password-saved": "The password was updated.",
+  "profile-saved": "The profile was saved.",
+  "jobs-ran": "Due jobs have been processed.",
+};
+
+export const ERRORS: Record<string, string> = {
+  credentials: "That email and password did not match an active account.",
+  inactive: "This account is paused. Ask an admin to turn it back on.",
+  name: "Enter a name between 2 and 80 characters.",
+  email: "Enter a valid email address.",
+  password: "Use 8 to 80 characters with a letter and a number.",
+  "password-match": "The two passwords did not match.",
+  taken: "That email is already on the desk.",
+  fields: "Check the form and try again.",
+  subject: "Add a subject between 3 and 120 characters.",
+  message: "Write a message between 10 and 4000 characters.",
+  "day-missing": "That day was not found.",
+  "day-taken": "This account already has a plate on that date.",
+  "day-marks": "Mark yes or no on vegetable, fruit, grain, protein, and dairy.",
+  "day-label": "Name the day with 2 to 80 characters.",
+  "day-date": "Choose a real calendar date.",
+  "day-aside": "Keep the aside under 2000 characters.",
+  "gap-off": "Gaps are turned off. gapEnabled is false.",
+  "gap-missing": "That day is not on the desk.",
+  "user-missing": "That account was not found.",
+  "user-self": "You cannot delete the account you are signed in with.",
+  "user-last-admin": "Keep at least one active admin.",
+  "staff-role": "Staff cannot change roles.",
+  confirm: "Confirm the deletion before it runs.",
+  "role-missing": "That role was not found.",
+  "staff-guard": "Staff cannot hold users.delete or roles.write.",
+  note: "Write a description between 8 and 400 characters.",
+  setting: "Check the table name and company fields.",
+  "post-missing": "That essay was not found.",
+  slug: "Use a short slug made of letters, numbers, and hyphens.",
+  title: "Add a title between 4 and 140 characters.",
+  "content-missing": "That content row was not found.",
+  path: "Use a local path that starts with a single slash.",
+};
+
+export function flashMessage(code: string | undefined, table: Record<string, string>) {
+  if (!code) return null;
+  return table[code] ?? "Something on the form needs another look.";
+}

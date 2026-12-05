@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --paper: #f3ecdf;
+  --elev: #fff9f1;
+  --ink: #2c211c;
+  --muted: #6b5348;
+  --line: #e4d3c3;
+  --charcoal: #2c211c;
+  --on-charcoal: #f6f0e6;
+  --terra: #c45c3e;
+  --on-terra: #fff8f4;
+  --sage: #5d7c56;
+  --on-sage: #f4f7f1;
+  --sage-soft: #c5d4bc;
+  --wheat: #c4923a;
+  --clay: #7a3e32;
+  --soft: #f6e3d6;
+  --bad: #8e3b28;
+  --on-bad: #fff7f4;
+  --rule: rgba(44, 33, 28, 0.08);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --paper: #161210;
+  --elev: #241c18;
+  --ink: #f6f0e6;
+  --muted: #d4c3b4;
+  --line: #3c302a;
+  --charcoal: #0e0c0b;
+  --on-charcoal: #f6f0e6;
+  --terra: #e39074;
+  --on-terra: #2a1410;
+  --sage: #b7d0ad;
+  --on-sage: #152015;
+  --sage-soft: #6d8a66;
+  --wheat: #e2b15c;
+  --clay: #e0a090;
+  --soft: #3a2a24;
+  --bad: #e7a394;
+  --on-bad: #2a1410;
+  --rule: rgba(246, 240, 230, 0.06);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-elev: var(--elev);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-charcoal: var(--charcoal);
+  --color-on-charcoal: var(--on-charcoal);
+  --color-terra: var(--terra);
+  --color-on-terra: var(--on-terra);
+  --color-sage: var(--sage);
+  --color-on-sage: var(--on-sage);
+  --color-soft: var(--soft);
+  --color-bad: var(--bad);
+  --color-on-bad: var(--on-bad);
+  --color-wheat: var(--wheat);
+  --color-clay: var(--clay);
+  --font-sans: var(--font-figtree), "Segoe UI", sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, color-mix(in srgb, var(--sage) 16%, transparent), transparent 32rem),
+    var(--paper);
+  color: var(--ink);
+}
+
+a { color: inherit; }
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 50;
+  background: var(--charcoal);
+  color: var(--on-charcoal);
+  padding: 0.5rem 0.8rem;
+  border-radius: 999px;
+}
+
+.skip-link:focus { top: 1rem; }
+
+.shell { width: min(1120px, calc(100% - 2rem)); margin-inline: auto; }
+
+input, textarea, select { accent-color: var(--terra); }
+
+::selection { background: color-mix(in srgb, var(--terra) 35%, white); }
+
+@media print {
+  :root, [data-theme="dark"] {
+    --paper: white;
+    --elev: white;
+    --ink: black;
+    --muted: #333;
+    --line: #ccc;
+  }
+  header, footer, nav, .no-print { display: none !important; }
+  body { background: white; }
+}
