@@ -10,6 +10,15 @@ Empty Plate does not rank a day, plan a meal, take a card, send mail, accept an 
 
 Website: https://imrandev.bd
 
+## Features
+
+- **Five-segment plate.** Vegetable, fruit, grain, protein, and dairy are yes or no for one date. Yes fills a segment. No leaves it empty.
+- **GROUP_GAP.** Lists groups marked no in plate order. If none are no, it files Every group was marked. Each filing includes the clinician disclaimer line.
+- **gapEnabled.** While on, jobs can file. While off, GROUP_GAP refuses to file. Earlier filings stay readable.
+- **Roles.** Admin owns gapEnabled and user deletes. Staff can correct marks and run jobs. Staff cannot delete users or edit roles.
+- **Household desk.** Members mark their own days, download their own CSV, and read their own notices.
+- **No meal ranking.** The desk does not plan meals, rank days, send mail, upload files, or call a model.
+
 ## Stack
 
 Next.js 15 App Router, TypeScript, Tailwind CSS, ESLint, Prisma, SQLite, bcryptjs, and jose (HS256 httpOnly JWT). Roles are ADMIN, STAFF, and USER. No Redis.
