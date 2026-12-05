@@ -8,6 +8,8 @@ gapEnabled is the desk flag. While it is on, jobs can file. While it is off, que
 
 Empty Plate does not rank a day, plan a meal, take a card, send mail, accept an upload, or call a model.
 
+Website: https://imrandev.bd
+
 ## Stack
 
 Next.js 15 App Router, TypeScript, Tailwind CSS, ESLint, Prisma, SQLite, bcryptjs, and jose (HS256 httpOnly JWT). Roles are ADMIN, STAFF, and USER. No Redis.
